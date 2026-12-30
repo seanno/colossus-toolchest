@@ -7,7 +7,11 @@ Vitest and React Testing Library.
 - `npm test -- --run`: run tests once (`npm test` watches)
 - `npm run lint`: lint src/
 - `npm run build`: build into docs/, which GitHub Pages serves
-- `npm run deploy`: build, commit everything and push (needs git credentials)
+- `npm run checkin -- "message"`: build and commit everything
+
+Finish every change by running the tests, then `npm run checkin` with a message
+describing the change. Don't push, and don't run `npm run revert` (it deletes
+the last checkin); the owner does both.
 
 ## Layout
 

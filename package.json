@@ -9,7 +9,8 @@
     "lint": "oxlint src",
     "preview": "vite preview",
     "test": "vitest",
-    "deploy": "npm run build && git add -A && (git diff --cached --quiet || git commit -m Deploy) && git push -u origin HEAD"
+    "checkin": "npm run build && git add -A && git commit -m",
+    "revert": "if [ -n \"$(git branch -r --contains HEAD)\" ]; then echo \"Already pushed; use: git revert HEAD\"; exit 1; fi; git log -1 --format=\"Removing: %h %s\" && git reset --keep HEAD~1"
   },
   "dependencies": {
     "react": "^19.3.1",
